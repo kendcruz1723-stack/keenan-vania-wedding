@@ -103,6 +103,16 @@
   .rsvp-section .bride-top-mark{ display:none; }
   body.bride-rsvp-only .rsvp-section .bride-top-mark{ display:block; width:84px; margin:0 auto 14px; color:#A84768; }
 
+  /* a touch darker text on the bride's page */
+  body.bride-rsvp-only .rsvp-section .eyebrow{ color:#D9729C; }
+  body.bride-rsvp-only .rsvp-deadline{ opacity:1 !important; color:#5E4A66; }
+  body.bride-rsvp-only .rsvp-label{ color:#5A4863; }
+  body.bride-rsvp-only .rsvp-choice label{ color:#5A4863; }
+  body.bride-rsvp-only .rsvp-card input[type="text"],
+  body.bride-rsvp-only .rsvp-card input[type="number"]{ color:#3A2C42; }
+  body.bride-rsvp-only .rsvp-card input::placeholder{ color:#6E6078; opacity:1; }
+  body.bride-rsvp-only .rsvp-section .map-btn{ color:#7E2F4B; }
+  body.bride-rsvp-only .rsvp-note, body.bride-rsvp-only .rsvp-err{ color:#B0405F; }
   /* locations + logo now sit below the form */
   body.bride-rsvp-only .rsvp-section .bride-only-maps{ margin-top:28px; margin-bottom:0; }
   body.bride-rsvp-only .rsvp-section .bride-top-mark{ width:84px; margin:32px auto 0; }
@@ -306,6 +316,20 @@
   }
   #burst-field{ position:fixed; inset:0; pointer-events:none; z-index:60; overflow:hidden; }
 
+
+  /* ---------- hidden admin switch (PIN) ---------- */
+  #admin-trigger-groom, #admin-trigger-bride{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; user-select:none; -webkit-user-select:none; }
+  #admin-pin{ position:fixed; inset:0; z-index:9999; display:none; align-items:center; justify-content:center; background:rgba(40,30,45,0.55); padding:20px; }
+  #admin-pin.open{ display:flex; }
+  #admin-pin .box{ width:100%; max-width:300px; background:#FFFEFC; border-radius:18px; padding:24px 22px; text-align:center; box-shadow:0 24px 60px rgba(0,0,0,0.35); font-family:'Jost', sans-serif; color:#4B3B54; }
+  #admin-pin h3{ font-family:'Cormorant Garamond', serif; font-size:1.4rem; margin:0 0 4px; font-weight:600; }
+  #admin-pin p{ font-size:0.8rem; margin:0 0 14px; opacity:0.75; }
+  #admin-pin input{ width:100%; text-align:center; font-size:1.6rem; letter-spacing:0.5em; padding:10px 8px; border:2px solid #A1AD91; border-radius:12px; outline:none; background:#FFF9F3; color:#4B3B54; }
+  #admin-pin .err{ color:#B0405F; min-height:1.2em; margin:8px 0 0; font-size:0.8rem; opacity:1; }
+  #admin-pin .row{ display:flex; gap:10px; margin-top:12px; }
+  #admin-pin button{ flex:1; padding:12px; border-radius:12px; border:1px solid #A1AD91; background:#fff; color:#4B3B54; font-size:0.9rem; font-family:inherit; }
+  #admin-pin button.go{ background:#2F5645; color:#fff; border-color:#2F5645; }
+
   /* ---------- Easter egg credit ---------- */
   #egg-credit{
     max-width:340px; margin:18px auto 0; opacity:0; max-height:0; overflow:hidden;
@@ -355,7 +379,7 @@
 
   /* -- the arch: a true semicircle dome (aspect-ratio 2/1 + oversized radius) -- */
   .invite-arch{
-    position:relative; width:100%; aspect-ratio:2 / 1; overflow:hidden;
+    position:relative; width:100%; aspect-ratio:2 / 1.17; overflow:hidden;
     background:var(--card-paper);
     border:1.4px solid var(--card-border); border-bottom:none;
     border-radius:999px 999px 0 0;
@@ -369,12 +393,12 @@
   .invite-arch::before{ border:1px solid var(--card-border); border-bottom:none; }
   .invite-arch::after{ left:12px; right:12px; top:12px; border:1px solid var(--card-border-2); border-bottom:none; }
 
-  .invite-verse-svg{ width:78%; max-width:270px; margin-top:0; }
+  .invite-verse-svg{ width:84%; max-width:292px; flex-shrink:0; margin-top:0; }
   .invite-verse-svg text{ font-family:'Cormorant Garamond', serif; fill:var(--card-accent); }
-  .invite-verse-svg .q{ font-style:italic; font-size:14px; letter-spacing:0.01em; }
-  .invite-verse-svg .r{ font-family:'Jost', sans-serif; font-size:8px; letter-spacing:0.16em; text-transform:uppercase; }
+  .invite-verse-svg .q{ font-style:italic; font-size:16px; letter-spacing:0.01em; }
+  .invite-verse-svg .r{ font-family:'Jost', sans-serif; font-size:9px; letter-spacing:0.16em; text-transform:uppercase; }
 
-  .invite-dove{ width:17%; max-width:56px; height:auto; margin:5% 0 1%; }
+  .invite-dove{ width:19%; max-width:68px; height:auto; flex-shrink:0; margin:-10% 0 1%; position:relative; }
 
   /* -- the body: rectangle continuing the arch's side borders -- */
   .invite-body{
@@ -707,19 +731,27 @@
         <text class="r"><textPath href="#ref-arc" startOffset="50%" text-anchor="middle">1 JOHN 4:19</textPath></text>
       </svg>
 
-      <svg class="invite-dove" viewBox="0 0 100 100" aria-hidden="true">
-        <g stroke="#C9A86B" stroke-width="2.4" opacity="0.38">
-          <line x1="54" y1="66" x2="54" y2="94"/>
-          <line x1="43" y1="78" x2="65" y2="78"/>
-        </g>
+      <svg class="invite-dove" viewBox="0 0 100 112" aria-hidden="true">
         <g fill="#C9A86B">
-          <path d="M20,58 C30,47 46,42 60,44 C68,46 72,51 69,57 C64,63 49,67 36,65 C27,63 22,61 20,58 Z"/>
-          <circle cx="74" cy="41" r="6.6"/>
-          <path d="M79,40 L89,37 L80,46 Z"/>
-          <circle cx="76.2" cy="39.4" r="1" fill="#7c6038"/>
-          <path d="M48,47 C40,30 20,21 5,25 C18,29 29,35 36,41 C25,38 14,40 5,48 C19,46 32,48 40,53 C33,56 24,62 19,71 C33,64 44,57 51,51 Z"/>
-          <path d="M22,56 L7,65 L14,53 Z"/>
-          <path d="M24,60 L10,73 L18,59 Z"/>
+          <path d="M74,49 C72,42 62,42 54,46 C44,50 36,56 30,62 C38,67 48,69 58,67 C69,65 77,58 74,49 Z"/>
+          <path d="M33,60 L10,55 L29,64 Z"/>
+          <path d="M32,63 L8,64 L30,68 Z"/>
+          <path d="M34,66 L12,74 L36,70 Z"/>
+          <circle cx="72" cy="41" r="6.5"/>
+          <path d="M77.5,40 L86,42.5 L77.5,45 Z"/>
+          <path d="M64,48 C64,30 52,14 32,5 Q38,13 34,19 Q41,19 38,26 Q45,26 42,33 Q49,33 46,40 Q53,40 50,47 Q56,47 52,54 Z"/>
+        </g>
+        <circle cx="74" cy="39.7" r="1.2" fill="#6b5330"/>
+        <path d="M85,43.5 Q93,47 95,57" fill="none" stroke="#8E9C7B" stroke-width="1.4" stroke-linecap="round"/>
+        <g fill="#8E9C7B">
+          <ellipse cx="91" cy="46.5" rx="4" ry="1.8" transform="rotate(-25 91 46.5)"/>
+          <ellipse cx="94" cy="52" rx="4" ry="1.8" transform="rotate(30 94 52)"/>
+          <ellipse cx="90.5" cy="51" rx="3.6" ry="1.6" transform="rotate(-50 90.5 51)"/>
+          <ellipse cx="95" cy="58" rx="3.4" ry="1.6" transform="rotate(70 95 58)"/>
+        </g>
+        <g stroke="#C9A86B" stroke-width="2.2" opacity="0.42" stroke-linecap="round">
+          <line x1="50" y1="84" x2="50" y2="108"/>
+          <line x1="41" y1="92" x2="59" y2="92"/>
         </g>
       </svg>
 
@@ -831,7 +863,6 @@
   <div class="hero-cta">
     <button class="btn-fun btn-fun--primary" id="rsvp-cta" type="button">&#128150; Kindly Respond</button>
     <button class="btn-fun" id="celebrate-btn" type="button">&#127881; Tap to Celebrate</button>
-    <button class="btn-fun" id="print-btn" type="button">&#128424; Print / Save as PDF</button>
   </div>
   <div class="scroll-cue"><span></span>scroll</div>
 </header>
@@ -922,17 +953,27 @@
       <a class="map-btn" href="https://maps.google.com/?q=Holy+Cross+Church+Kurla+West+Mumbai" target="_blank" rel="noopener">Church location</a>
       <a class="map-btn" href="https://maps.google.com/?q=Holy+Cross+Centenary+Ground+Kurla+West+Mumbai" target="_blank" rel="noopener">Reception location</a>
     </div>
-    <span class="vk-mark bride-top-mark" role="img" aria-label="Vania and Keenan monogram"></span>
+    <span class="vk-mark bride-top-mark" id="admin-trigger-bride" role="img" aria-label="Vania and Keenan monogram"></span>
   </div>
 </section>
 
 <footer>
   <span class="script" id="seal-egg">With love,</span>
   <p>Keenan &amp; Vania</p>
-  <p class="foot-note">See you on 29 . 12 . 2026</p>
+  <p class="foot-note" id="admin-trigger-groom">See you on 29 . 12 . 2026</p>
   <p id="egg-credit">made with love (and a lot of tabs open) by Kevin &amp; Minoshka ✦</p>
 </footer>
 
+</div>
+
+<div id="admin-pin" role="dialog" aria-modal="true" aria-label="Admin">
+  <div class="box">
+    <h3>Admin</h3>
+    <p id="admin-pin-sub">Enter PIN</p>
+    <input id="admin-pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="off">
+    <p class="err" id="admin-pin-err"></p>
+    <div class="row"><button type="button" id="admin-pin-cancel">Cancel</button><button type="button" class="go" id="admin-pin-go">Switch</button></div>
+  </div>
 </div>
 
 <script>
@@ -1344,6 +1385,51 @@
       }
     });
   }
+
+  // ---------- Hidden admin switch: tap the hidden spot 3 times -> PIN -> flip bride/groom ----------
+  (function(){
+    const PIN_HASH = "7c1c2745ec0ebb049fcc29e39d81909f3e5a55b88dcb43d491476fe6bb92b196";
+    const box = document.getElementById('admin-pin');
+    const input = document.getElementById('admin-pin-input');
+    const err = document.getElementById('admin-pin-err');
+    const sub = document.getElementById('admin-pin-sub');
+    const target = isBrideOnly ? 'groom' : 'bride';
+
+    async function sha(str){
+      try{
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b=>b.toString(16).padStart(2,'0')).join('');
+      }catch(e){ return null; }
+    }
+    function openBox(){
+      sub.textContent = 'Enter PIN to open the ' + target + '\u2019s page';
+      err.textContent = ''; input.value = '';
+      box.classList.add('open'); setTimeout(()=>input.focus(), 50);
+    }
+    function closeBox(){ box.classList.remove('open'); input.blur(); }
+    async function submit(){
+      const val = input.value.trim();
+      const h = await sha(val);
+      const ok = (h !== null) ? (h === PIN_HASH) : (val === '1723');
+      if(ok){ window.location.href = window.location.pathname + '?side=' + target; }
+      else { err.textContent = 'Wrong PIN'; input.value = ''; input.focus(); }
+    }
+    document.getElementById('admin-pin-go').addEventListener('click', submit);
+    document.getElementById('admin-pin-cancel').addEventListener('click', closeBox);
+    input.addEventListener('keydown', e=>{ if(e.key==='Enter') submit(); if(e.key==='Escape') closeBox(); });
+    box.addEventListener('click', e=>{ if(e.target===box) closeBox(); });
+
+    // 3 quick taps on the hidden spot (footer date on groom's page, logo at the bottom of bride's page)
+    const spot = document.getElementById(isBrideOnly ? 'admin-trigger-bride' : 'admin-trigger-groom');
+    if(spot){
+      let taps = 0, timer = null;
+      spot.addEventListener('click', ()=>{
+        taps++; clearTimeout(timer);
+        timer = setTimeout(()=>{ taps = 0; }, 1200);
+        if(taps >= 3){ taps = 0; openBox(); }
+      });
+    }
+  })();
 </script>
 
 </body>
