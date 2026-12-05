@@ -88,7 +88,25 @@
   body.bride-rsvp-only footer{ display:none !important; }
   body.bride-rsvp-only{ overflow:auto !important; height:auto !important; }
   body.bride-rsvp-only #site-content{ opacity:1 !important; }
-  body.bride-rsvp-only .rsvp-section{ padding-top:90px; }
+  body.bride-rsvp-only .rsvp-section{ padding-top:90px; position:relative; z-index:1; background:transparent; }
+  body.bride-rsvp-only{ background:radial-gradient(ellipse at 50% 30%, #FFFEFC 0%, #F7EEF0 55%, #EEF1E8 100%) fixed; }
+  /* big VK monogram watermark behind the bride's RSVP */
+  body.bride-rsvp-only::before{
+    content:''; position:fixed; left:50%; top:50%; z-index:0; pointer-events:none;
+    width:min(96vw, 680px); aspect-ratio:300 / 268; transform:translate(-50%,-50%);
+    background-color:#E2B9C6; opacity:0.6;
+    -webkit-mask:var(--vk-logo) center / contain no-repeat;
+            mask:var(--vk-logo) center / contain no-repeat;
+  }
+  /* the card turns frosted so the monogram shows through it */
+  body.bride-rsvp-only .rsvp-card{ background:rgba(255,254,252,0.74); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); border:1px solid rgba(161,173,145,0.55); }
+  .rsvp-section .bride-top-mark{ display:none; }
+  body.bride-rsvp-only .rsvp-section .bride-top-mark{ display:block; width:84px; margin:0 auto 14px; color:#A84768; }
+  /* soft sage frame so the page feels finished */
+  body.bride-rsvp-only::after{
+    content:''; position:fixed; inset:14px; z-index:0; pointer-events:none;
+    border:1px solid #A1AD91; border-radius:18px; opacity:0.55;
+  }
   .rsvp-section .bride-only-maps{ display:none; margin-bottom:8px; }
   body.bride-rsvp-only .rsvp-section .bride-only-maps{ display:flex; }
   .hide-for-bride{ display:revert; }
@@ -285,12 +303,12 @@
   #burst-field{ position:fixed; inset:0; pointer-events:none; z-index:60; overflow:hidden; }
 
   /* ---------- Easter egg credit ---------- */
-  .seal{ cursor:pointer; }
   #egg-credit{
     max-width:340px; margin:18px auto 0; opacity:0; max-height:0; overflow:hidden;
     transition:opacity 0.6s ease, max-height 0.6s ease, margin 0.6s ease;
     font-family:'Caveat', cursive; font-size:1.3rem; color:var(--pink-deep);
   }
+  footer #egg-credit{ color:var(--pink); }
   #egg-credit.show{ opacity:1; max-height:80px; margin-top:18px; }
   .confetto{
     position:absolute; will-change:transform, opacity;
@@ -347,10 +365,10 @@
   .invite-arch::before{ border:1px solid var(--card-border); border-bottom:none; }
   .invite-arch::after{ left:12px; right:12px; top:12px; border:1px solid var(--card-border-2); border-bottom:none; }
 
-  .invite-verse-svg{ width:72%; max-width:250px; margin-top:0; }
+  .invite-verse-svg{ width:78%; max-width:270px; margin-top:0; }
   .invite-verse-svg text{ font-family:'Cormorant Garamond', serif; fill:var(--card-accent); }
-  .invite-verse-svg .q{ font-style:italic; font-size:10.5px; letter-spacing:0.01em; }
-  .invite-verse-svg .r{ font-family:'Jost', sans-serif; font-size:6.5px; letter-spacing:0.16em; text-transform:uppercase; }
+  .invite-verse-svg .q{ font-style:italic; font-size:14px; letter-spacing:0.01em; }
+  .invite-verse-svg .r{ font-family:'Jost', sans-serif; font-size:8px; letter-spacing:0.16em; text-transform:uppercase; }
 
   .invite-dove{ width:17%; max-width:56px; height:auto; margin:5% 0 1%; }
 
@@ -496,9 +514,9 @@
 
 
   /* ---------- Seal ---------- */
-  .seal-section{ background:var(--cream); }
+  .seal-section{ background:var(--cream); padding-bottom:18px; }
   .seal{
-    width:120px; height:120px; margin:0 auto 22px; border-radius:50%;
+    width:120px; height:120px; margin:0 auto; border-radius:50%;
     border:1.5px solid var(--pink-deep); background:linear-gradient(160deg, var(--green-deep), var(--forest));
     display:flex; align-items:center; justify-content:center; font-family:'Parisienne', cursive;
     font-size:2.6rem; color:var(--white); position:relative;
@@ -521,7 +539,7 @@
 
 
   /* ---------- RSVP ---------- */
-  .rsvp-section{ background:var(--cream); }
+  .rsvp-section{ background:var(--cream); padding-top:34px; }
   .rsvp-card{
     max-width:520px; margin:34px auto 0; background:var(--white);
     border-radius:20px; padding:34px 28px;
@@ -608,7 +626,7 @@
 
   /* ---------- Footer ---------- */
   footer{ background:var(--forest); color:var(--cream); text-align:center; padding:52px 20px 34px; }
-  footer .script{ font-size:2.2rem; color:var(--pink); display:block; margin-bottom:12px; }
+  footer .script{ font-size:2.2rem; color:var(--pink); display:block; margin-bottom:12px; cursor:default; user-select:none; -webkit-user-select:none; }
   footer .foot-note{ font-family:'Jost', sans-serif; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; opacity:0.55; margin-top:30px; }
 
   @media (max-width:560px){
@@ -832,15 +850,14 @@
 <!-- SEAL -->
 <section class="seal-section">
   <div class="wrap center reveal">
-    <div class="seal" id="seal-egg" title="hey ✦"><span class="vk-mark" role="img" aria-label="Vania and Keenan monogram"></span></div>
-    <p class="seal-quote">"Whatever our souls are made of, his and mine are the same."</p>
-    <p id="egg-credit">made with love (and a lot of tabs open) by Kevin &amp; Minoshka ✦</p>
+    <div class="seal"><span class="vk-mark" role="img" aria-label="Vania and Keenan monogram"></span></div>
   </div>
 </section>
 
 <!-- RSVP -->
 <section class="rsvp-section" id="rsvp">
   <div class="wrap center reveal">
+    <span class="vk-mark bride-top-mark" role="img" aria-label="Vania and Keenan monogram"></span>
     <p class="eyebrow section-kicker">Will we see you there?</p>
     <h2 class="section-title">RSVP</h2>
     <p style="opacity:0.75; margin-top:4px;">Kindly respond by 15th December 2026</p>
@@ -906,9 +923,10 @@
 </section>
 
 <footer>
-  <span class="script">With love,</span>
+  <span class="script" id="seal-egg">With love,</span>
   <p>Keenan &amp; Vania</p>
   <p class="foot-note">See you on 29 . 12 . 2026</p>
+  <p id="egg-credit">made with love (and a lot of tabs open) by Kevin &amp; Minoshka ✦</p>
 </footer>
 
 </div>
