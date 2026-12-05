@@ -88,7 +88,7 @@
   body.bride-rsvp-only footer{ display:none !important; }
   body.bride-rsvp-only{ overflow:auto !important; height:auto !important; }
   body.bride-rsvp-only #site-content{ opacity:1 !important; }
-  body.bride-rsvp-only .rsvp-section{ padding-top:90px; position:relative; z-index:1; background:transparent; }
+  body.bride-rsvp-only .rsvp-section{ position:relative; z-index:1; background:transparent; }
   body.bride-rsvp-only{ background:radial-gradient(ellipse at 50% 30%, #FFFEFC 0%, #F7EEF0 55%, #EEF1E8 100%) fixed; }
   /* big VK monogram watermark behind the bride's RSVP */
   body.bride-rsvp-only::before{
@@ -102,6 +102,43 @@
   body.bride-rsvp-only .rsvp-card{ background:rgba(255,254,252,0.74); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); border:1px solid rgba(161,173,145,0.55); }
   .rsvp-section .bride-top-mark{ display:none; }
   body.bride-rsvp-only .rsvp-section .bride-top-mark{ display:block; width:84px; margin:0 auto 14px; color:#A84768; }
+
+  /* ===== Bride's page: built for older guests - RSVP first, big text, big buttons ===== */
+  body.bride-rsvp-only .rsvp-section{ padding-top:34px; padding-bottom:48px; }
+  body.bride-rsvp-only .rsvp-section .eyebrow{ font-size:0.9rem; letter-spacing:0.16em; }
+  body.bride-rsvp-only .rsvp-section .section-title{ font-size:2.9rem; margin:6px 0 4px; }
+  body.bride-rsvp-only .rsvp-deadline{ font-size:1.3rem; opacity:1 !important; color:#913C59; }
+  body.bride-rsvp-only .rsvp-card{ margin-top:22px; padding:28px 22px; background:rgba(255,254,252,0.9); }
+  body.bride-rsvp-only .rsvp-label{ font-size:1.05rem; letter-spacing:0.04em; text-transform:none; color:#5A3A4A; font-weight:500; margin-bottom:10px; }
+  body.bride-rsvp-only .rsvp-field{ margin-bottom:26px; }
+  body.bride-rsvp-only .rsvp-card input[type="text"],
+  body.bride-rsvp-only .rsvp-card input[type="number"]{
+    font-size:1.35rem; padding:16px 16px; min-height:62px; border:2px solid #A1AD91; border-radius:14px; color:#3d2a33;
+  }
+  body.bride-rsvp-only .rsvp-choice{ grid-template-columns:1fr; gap:14px; }
+  body.bride-rsvp-only .rsvp-choice label{
+    font-size:1.3rem; letter-spacing:0.02em; padding:18px 12px; min-height:68px; border:2px solid #A1AD91;
+    border-radius:14px; display:flex; align-items:center; justify-content:center; color:#3d2a33;
+  }
+  body.bride-rsvp-only .rsvp-choice input:checked + label::before{ content:'\2713\00a0\00a0'; font-weight:700; }
+  body.bride-rsvp-only .rsvp-choice input:checked + label{ background:#A84768; border-color:#A84768; color:#fff; }
+  body.bride-rsvp-only #rsvp-guests-field{ max-height:240px; }
+  body.bride-rsvp-only .rsvp-submit{ font-size:1.35rem; letter-spacing:0.06em; text-transform:none; min-height:68px; padding:18px 20px; margin-top:4px; }
+  body.bride-rsvp-only .rsvp-err{ font-size:1rem; }
+  body.bride-rsvp-only .rsvp-err.show{ max-height:60px; }
+  body.bride-rsvp-only .rsvp-note{ font-size:1.1rem; }
+  body.bride-rsvp-only .rd-title{ font-size:2.2rem; }
+  body.bride-rsvp-only .rd-text{ font-size:1.3rem; }
+  /* locations + logo sit below the form */
+  body.bride-rsvp-only .rsvp-section .bride-only-maps{ flex-direction:column; gap:14px; margin-top:34px; }
+  body.bride-rsvp-only .rsvp-section .bride-only-maps .map-btn{
+    font-size:1.15rem; letter-spacing:0.03em; text-transform:none; padding:18px 22px; min-height:62px;
+    display:flex; align-items:center; justify-content:center; border:2px solid #A1AD91; border-radius:40px;
+    background:rgba(255,254,252,0.85); color:#913C59; font-weight:500;
+  }
+  body.bride-rsvp-only .rsvp-section .bride-only-maps .map-btn:nth-child(1)::before{ content:'\26EA\00a0\00a0'; }
+  body.bride-rsvp-only .rsvp-section .bride-only-maps .map-btn:nth-child(2)::before{ content:'\1F4CD\00a0\00a0'; }
+  body.bride-rsvp-only .bride-top-mark{ width:110px; margin:52px auto 0; }
   /* soft sage frame so the page feels finished */
   body.bride-rsvp-only::after{
     content:''; position:fixed; inset:14px; z-index:0; pointer-events:none;
@@ -857,15 +894,9 @@
 <!-- RSVP -->
 <section class="rsvp-section" id="rsvp">
   <div class="wrap center reveal">
-    <span class="vk-mark bride-top-mark" role="img" aria-label="Vania and Keenan monogram"></span>
     <p class="eyebrow section-kicker">Will we see you there?</p>
     <h2 class="section-title">RSVP</h2>
-    <p style="opacity:0.75; margin-top:4px;">Kindly respond by 15th December 2026</p>
-
-    <div class="invite-maps bride-only-maps">
-      <a class="map-btn" href="https://maps.google.com/?q=Holy+Cross+Church+Kurla+West+Mumbai" target="_blank" rel="noopener">Church location</a>
-      <a class="map-btn" href="https://maps.google.com/?q=Holy+Cross+Centenary+Ground+Kurla+West+Mumbai" target="_blank" rel="noopener">Reception location</a>
-    </div>
+    <p class="rsvp-deadline" style="opacity:0.75; margin-top:4px;">Kindly respond by 15th December 2026</p>
 
     <div class="rsvp-card">
       <!-- form -->
@@ -919,6 +950,12 @@
         <p class="rd-text" id="rsvp-done-text">Your response has been received.</p>
       </div>
     </div>
+
+    <div class="invite-maps bride-only-maps">
+      <a class="map-btn" href="https://maps.google.com/?q=Holy+Cross+Church+Kurla+West+Mumbai" target="_blank" rel="noopener">Church location</a>
+      <a class="map-btn" href="https://maps.google.com/?q=Holy+Cross+Centenary+Ground+Kurla+West+Mumbai" target="_blank" rel="noopener">Reception location</a>
+    </div>
+    <span class="vk-mark bride-top-mark" role="img" aria-label="Vania and Keenan monogram"></span>
   </div>
 </section>
 
