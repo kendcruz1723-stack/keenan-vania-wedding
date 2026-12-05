@@ -1339,7 +1339,7 @@
     rsvpSubmit.textContent = 'Sending\u2026';
     showNote('');
 
-    const payload = new FormData();
+    const payload = new URLSearchParams();
     payload.append('name', name);
     payload.append('email', email);
     payload.append('phone', phone);
