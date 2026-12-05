@@ -123,8 +123,8 @@
   }
   .rsvp-section .bride-only-maps{ display:none; margin-bottom:8px; }
   body.bride-rsvp-only .rsvp-section .bride-only-maps{ display:flex; }
-  .hide-for-bride{ display:revert; }
-  body.bride-rsvp-only .hide-for-bride{ display:none !important; }
+  /* email, phone and note are not asked on either side any more */
+  .hide-for-bride{ display:none !important; }
 
   /* the VK monogram, drawn as a mask so it can take any colour */
   .vk-mark{
@@ -1312,13 +1312,13 @@
   emailInput.addEventListener('blur', ()=>{ if(emailInput.value.trim()) validateEmail(); });
 
   rsvpSubmit.addEventListener('click', async ()=>{
-    const message   = isBrideOnly ? '' : document.getElementById('rsvp-message').value.trim();
+    const message   = '';
     const attending = rsvpYes.checked ? 'Yes' : (rsvpNo.checked ? 'No' : '');
 
     // run every check so all problems surface at once, not one at a time
     const name  = validateName();
-    const email = isBrideOnly ? '' : validateEmail();
-    const emailOk = isBrideOnly || !!email;
+    const email = '';
+    const emailOk = true;
     setFieldError('err-attending', attending ? '' : 'Please let us know if you can make it.');
 
     if(!name || !emailOk || !attending){
@@ -1327,7 +1327,7 @@
       return;
     }
 
-    const phone  = isBrideOnly ? '' : phoneInput.value.trim();
+    const phone  = '';
     const guests = attending === 'Yes' ? document.getElementById('rsvp-guests').value : '0';
 
     if(!RSVP_ENDPOINT){
