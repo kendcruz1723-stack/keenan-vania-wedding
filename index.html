@@ -91,7 +91,6 @@
   body.bride-rsvp-only .seal-section,
   body.bride-rsvp-only #petal-field,
   body.bride-rsvp-only #burst-field,
-  body.bride-rsvp-only #music-mini,
   body.bride-rsvp-only footer{ display:none !important; }
   body.bride-rsvp-only{ overflow:auto !important; height:auto !important; }
   body.bride-rsvp-only #site-content{ opacity:1 !important; }
@@ -1048,8 +1047,8 @@
   const printBtn = document.getElementById('print-btn');
   if (printBtn) printBtn.addEventListener('click', function(){ window.print(); });
 
-  if (!isBrideOnly){
-    // ---------- Envelope intro + background music (groom's link only) ----------
+  {
+    // ---------- Envelope intro (groom only) + background music (both pages) ----------
     const introScreen  = document.getElementById('envelope-screen');
     const openBtn      = document.getElementById('open-invite');
     const siteContent  = document.getElementById('site-content');
@@ -1143,6 +1142,20 @@
     musicMini.addEventListener('click', () => {
       musicMini.classList.contains('playing') ? stopMusic() : startMusic();
     });
+
+    // Bride's page has no envelope: show the music button and start the music on the
+    // guest's first tap / key press (browsers don't allow sound before that).
+    if (isBrideOnly){
+      musicMini.classList.add('show');
+      let started = false;
+      function startOnFirstTouch(){
+        if(started) return;
+        started = true;
+        ['click','touchend','keydown'].forEach(ev => document.removeEventListener(ev, startOnFirstTouch));
+        if(!musicMini.classList.contains('playing')) startMusic();
+      }
+      ['click','touchend','keydown'].forEach(ev => document.addEventListener(ev, startOnFirstTouch));
+    }
   }
 
   const rsvpCta = document.getElementById('rsvp-cta');
