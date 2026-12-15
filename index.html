@@ -1155,6 +1155,7 @@
         if(!musicMini.classList.contains('playing')) startMusic();
       }
       ['click','touchend','keydown'].forEach(ev => document.addEventListener(ev, startOnFirstTouch));
+      startMusic();   // try straight away; if the browser blocks sound, the first tap starts it
     }
   }
 
