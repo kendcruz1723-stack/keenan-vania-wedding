@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Keenan &amp; Vania — 29.12.2026</title>
 <meta name="description" content="Keenan Gomes and Vania Dsouza are getting married on 29th December 2026.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Keenan &amp; Vania are getting married">
+<meta property="og:description" content="Tuesday, 29 December 2026 · Holy Cross Church, Kurla West. Tap to open your invitation and RSVP.">
+<meta property="og:image" content="https://kendcruz1723-stack.github.io/keenan-vania-wedding/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -894,7 +901,7 @@
   <div class="wrap center reveal">
     <p class="eyebrow section-kicker">Will we see you there?</p>
     <h2 class="section-title">RSVP</h2>
-    <p class="rsvp-deadline" style="opacity:0.75; margin-top:4px;">Kindly respond by 15th December 2026</p>
+    <p class="rsvp-deadline" style="opacity:0.75; margin-top:4px;">Kindly respond by <span id="rsvp-deadline-date">20th December 2026</span></p>
 
     <div class="rsvp-card">
       <!-- form -->
@@ -1053,11 +1060,27 @@
     let wantsPlay = false;
     let opened    = false;
 
-    /* ---- YouTube background audio (hidden 1x1 player) ---- */
-    const ytTag = document.createElement('script');
-    ytTag.src = "https://www.youtube.com/iframe_api";
-    document.head.appendChild(ytTag);
+    /* ---- Background music ----
+       Plays music.mp3 from the same folder as this page (no ads, no YouTube).
+       If that file isn't there, it falls back to the hidden YouTube player. */
+    const bgAudio = new Audio('music.mp3');
+    bgAudio.loop = true;
+    bgAudio.preload = 'auto';
+    bgAudio.volume = 0.7;
+    let useYT = false;
 
+    function setPlayingUI(on){
+      musicMini.classList.toggle('playing', on);
+      musicMini.querySelector('.note').textContent = on ? '\u{1F3B6}' : '\u{1F3B5}';
+    }
+
+    function loadYouTube(){
+      if(useYT) return;
+      useYT = true;
+      const ytTag = document.createElement('script');
+      ytTag.src = "https://www.youtube.com/iframe_api";
+      document.head.appendChild(ytTag);
+    }
     window.onYouTubeIframeAPIReady = function(){
       ytPlayer = new YT.Player('yt-player', {
         height: '1', width: '1', videoId: 'Ic458P8NMew',
@@ -1072,15 +1095,23 @@
     };
 
     function startMusic(){
+      if(!useYT){
+        bgAudio.play().then(function(){ setPlayingUI(true); }).catch(function(err){
+          // file missing / unsupported -> use YouTube instead; a blocked autoplay is just ignored
+          if(bgAudio.error || (err && err.name === 'NotSupportedError')){
+            wantsPlay = true; loadYouTube();
+          }
+        });
+        return;
+      }
       if(!ytReady){ wantsPlay = true; return; }
       ytPlayer.playVideo();
-      musicMini.classList.add('playing');
-      musicMini.querySelector('.note').textContent = '\u{1F3B6}';
+      setPlayingUI(true);
     }
     function stopMusic(){
-      if(ytReady) ytPlayer.pauseVideo();
-      musicMini.classList.remove('playing');
-      musicMini.querySelector('.note').textContent = '\u{1F3B5}';
+      if(!useYT){ bgAudio.pause(); }
+      else if(ytReady){ ytPlayer.pauseVideo(); }
+      setPlayingUI(false);
     }
 
     /* ---- The opening sequence (~2.3s, then a 1s cross-fade)
@@ -1386,6 +1417,30 @@
     });
   }
 
+  // ---------- RSVP last date: can be overridden from the link, e.g. ?side=groom&rsvp=25 ----------
+  //   rsvp=25          -> 25th December 2026      (day of the usual month)
+  //   rsvp=2-1         -> 2nd January 2027        (day-month)
+  //   rsvp=25-12-2026  -> 25th December 2026      (day-month-year)
+  const deadlineEl = document.getElementById('rsvp-deadline-date');
+  (function(){
+    const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const DEF = { d:20, m:12, y:2026 };   // the date written in the page (20th December 2026)
+    function ordinal(n){ const v = n % 100; return n + ((v >= 11 && v <= 13) ? 'th' : (['th','st','nd','rd'][n % 10] || 'th')); }
+    let raw = '';
+    try{ raw = (new URLSearchParams(window.location.search).get('rsvp') || '').trim(); }catch(e){}
+    if(!raw || !deadlineEl) return;
+    const parts = raw.split(/[-\/.]/).map(x => parseInt(x, 10));
+    if(parts.some(isNaN) || parts.length > 3) return;
+    let d = parts[0], m = parts.length > 1 ? parts[1] : DEF.m, y = parts.length > 2 ? parts[2] : DEF.y;
+    if(y < 100) y += 2000;
+    if(parts.length === 2 && m < DEF.m) y = DEF.y + 1;       // e.g. 2-1 means 2nd January next year
+    const test = new Date(y, m - 1, d);
+    if(m < 1 || m > 12 || d < 1 || test.getMonth() !== m - 1 || test.getDate() !== d) return;   // not a real date: keep the default
+    deadlineEl.textContent = ordinal(d) + ' ' + MONTHS[m - 1] + ' ' + y;
+  })();
+  // keep a custom last date when the admin flips between bride and groom
+  const rsvpParam = (function(){ try{ return new URLSearchParams(window.location.search).get('rsvp') || ''; }catch(e){ return ''; } })();
+
   // ---------- Hidden admin switch: tap the hidden spot 3 times -> PIN -> flip bride/groom ----------
   (function(){
     const PIN_HASH = "7c1c2745ec0ebb049fcc29e39d81909f3e5a55b88dcb43d491476fe6bb92b196";
@@ -1411,7 +1466,7 @@
       const val = input.value.trim();
       const h = await sha(val);
       const ok = (h !== null) ? (h === PIN_HASH) : (val === '1723');
-      if(ok){ window.location.href = window.location.pathname + '?side=' + target; }
+      if(ok){ window.location.href = window.location.pathname + '?side=' + target + (rsvpParam ? '&rsvp=' + encodeURIComponent(rsvpParam) : ''); }
       else { err.textContent = 'Wrong PIN'; input.value = ''; input.focus(); }
     }
     document.getElementById('admin-pin-go').addEventListener('click', submit);
